@@ -1,0 +1,64 @@
+{
+  "architecture": "Horizontal conditional GAN with FedAvg of G and D",
+  "raw": "/home/corelabtq/Desktop/FYP-backup-20261121-221820/hmda/data/raw/hmda_2024_delaware.csv",
+  "out": "outputs/fedavg_sn_marginal",
+  "clients": 3,
+  "rounds": 30,
+  "local_steps": 20,
+  "rows": 10000,
+  "seed": 42,
+  "hidden": 256,
+  "spectral": true,
+  "marginal_weight": 2.5,
+  "elapsed_seconds": 62.69883872405626,
+  "device": "cpu",
+  "partitions": [
+    {
+      "client": 0,
+      "rows": 10736,
+      "institutions": 176,
+      "outcomes": {
+        "1": 8293,
+        "3": 2096,
+        "2": 347
+      }
+    },
+    {
+      "client": 1,
+      "rows": 10105,
+      "institutions": 148,
+      "outcomes": {
+        "1": 6556,
+        "3": 3323,
+        "2": 226
+      }
+    },
+    {
+      "client": 2,
+      "rows": 6275,
+      "institutions": 157,
+      "outcomes": {
+        "1": 4595,
+        "3": 1461,
+        "2": 219
+      }
+    }
+  ],
+  "width": 1392,
+  "aggregation_weights": [
+    0.3959286030387963,
+    0.3726582091753946,
+    0.2314131877858091
+  ],
+  "assumptions": [
+    "Common field definitions and full feature availability at every client",
+    "Local outcome labels available",
+    "Trusted coordinator receives vocabularies, moments, counts and model updates",
+    "All clients participate synchronously each round",
+    "Public-data simulation groups institutions into clients using deterministic hashing",
+    "Application overlap and row alignment are not required",
+    "No differential privacy or secure aggregation"
+  ],
+  "preprocessing": "Train-only vocabulary union and aggregate log-value moments; loan term categorical",
+  "optimizer": "Adam reset each round; sample-weighted G and D averaging"
+}

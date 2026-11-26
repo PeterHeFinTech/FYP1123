@@ -1,0 +1,39 @@
+{
+  "architecture": "Horizontal conditional GAN with FedAvg of G and D",
+  "raw": "/home/corelabtq/Desktop/FYP-backup-20261121-221820/hmda/data/raw/hmda_2024_delaware.csv",
+  "out": "outputs/fedavg_pooled_reference",
+  "clients": 1,
+  "rounds": 30,
+  "local_steps": 60,
+  "rows": 10000,
+  "seed": 42,
+  "elapsed_seconds": 86.86266937013716,
+  "device": "cpu",
+  "partitions": [
+    {
+      "client": 0,
+      "rows": 27116,
+      "institutions": 481,
+      "outcomes": {
+        "1": 19444,
+        "3": 6880,
+        "2": 792
+      }
+    }
+  ],
+  "width": 1392,
+  "aggregation_weights": [
+    1.0
+  ],
+  "assumptions": [
+    "Common field definitions and full feature availability at every client",
+    "Local outcome labels available",
+    "Trusted coordinator receives vocabularies, moments, counts and model updates",
+    "All clients participate synchronously each round",
+    "Public-data simulation groups institutions into clients using deterministic hashing",
+    "Application overlap and row alignment are not required",
+    "No differential privacy or secure aggregation"
+  ],
+  "preprocessing": "Train-only vocabulary union and aggregate log-value moments; loan term categorical",
+  "optimizer": "Adam reset each round; sample-weighted G and D averaging"
+}

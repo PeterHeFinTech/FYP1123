@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent
 commands = {
     "conditioned": "two_party_quality_candidate.py",
     "federated": "federated_hmda.py",
+    "fedavg": "fedavg_gan.py",
     "benchmark": "src/evaluation/benchmark.py",
     "diversity": "src/evaluation/diversity.py",
 }

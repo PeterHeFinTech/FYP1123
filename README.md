@@ -11,3 +11,5 @@ python run.py federated --source outputs/conditioned_new --epochs 6 --steps 100 
 Each command requires a fresh output directory. Both generate loan terms from observed categories. The original continuous-term federated experiment can be reproduced with `--no-categorical-loan-term`.
 
 [Historical quality audit](docs/CreditLens_Progress_Walkthrough.md)
+
+[New FedAvg GAN implementation, assumptions and results](docs/FedAvg_Feasibility.md)
