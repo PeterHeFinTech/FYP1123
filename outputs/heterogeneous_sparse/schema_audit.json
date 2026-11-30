@@ -1,0 +1,19 @@
+{
+  "run": "heterogeneous_sparse",
+  "rows": 10000,
+  "columns": 99,
+  "client_predictor_counts": [
+    42,
+    42,
+    24
+  ],
+  "all_predictor_pairs": 4753,
+  "coobserved_pairs": 1978,
+  "unobserved_pairs": 2775,
+  "elapsed_seconds": 194.6016923529096,
+  "synthetic_outcomes": {
+    "1": 7232,
+    "3": 2488,
+    "2": 280
+  }
+}

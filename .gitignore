@@ -11,3 +11,5 @@ outputs/**/*.pt
 outputs/**/*.pkl
 
 .DS_Store
+
+outputs/**/validation.csv

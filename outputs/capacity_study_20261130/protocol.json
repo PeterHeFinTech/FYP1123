@@ -1,0 +1,22 @@
+{
+  "widths": [
+    256,
+    512
+  ],
+  "seeds": [
+    44,
+    45,
+    46
+  ],
+  "rounds": 100,
+  "local_steps": 20,
+  "split_seed": 1130,
+  "rows": {
+    "train": 22032,
+    "validation": 5084,
+    "test": 6780
+  },
+  "selection": "Mean across seeds and outcomes of (pair TV + numeric KS)/2; prefer 256 unless 512 improves by at least 2 percent",
+  "sex_fields": "Retained in training; excluded from fidelity and selection",
+  "limitations": "Same historical dataset reused; new split is untouched in this study, not independent external validation. No guarantee against overfitting."
+}

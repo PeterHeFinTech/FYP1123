@@ -1,0 +1,19 @@
+{
+  "run": "heterogeneous_full_control",
+  "rows": 10000,
+  "columns": 99,
+  "client_predictor_counts": [
+    98,
+    98,
+    98
+  ],
+  "all_predictor_pairs": 4753,
+  "coobserved_pairs": 4753,
+  "unobserved_pairs": 0,
+  "elapsed_seconds": 283.38068909803405,
+  "synthetic_outcomes": {
+    "1": 7232,
+    "3": 2488,
+    "2": 280
+  }
+}

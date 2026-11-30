@@ -9,6 +9,7 @@ commands = {
     "conditioned": "two_party_quality_candidate.py",
     "federated": "federated_hmda.py",
     "fedavg": "fedavg_gan.py",
+    "heterogeneous": "heterogeneous_fedgan.py",
     "benchmark": "src/evaluation/benchmark.py",
     "diversity": "src/evaluation/diversity.py",
 }

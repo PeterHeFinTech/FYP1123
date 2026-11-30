@@ -1,0 +1,19 @@
+{
+  "run": "heterogeneous_overlap_s43",
+  "rows": 10000,
+  "columns": 99,
+  "client_predictor_counts": [
+    79,
+    61,
+    61
+  ],
+  "all_predictor_pairs": 4753,
+  "coobserved_pairs": 4753,
+  "unobserved_pairs": 0,
+  "elapsed_seconds": 239.95481113507412,
+  "synthetic_outcomes": {
+    "1": 7176,
+    "3": 2553,
+    "2": 271
+  }
+}
