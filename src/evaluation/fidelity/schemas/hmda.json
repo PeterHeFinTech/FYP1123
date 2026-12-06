@@ -1,0 +1,106 @@
+{
+  "schema_name": "HMDA 2024 Delaware public LAR",
+  "schema_version": "0.2.0",
+  "status": "human-reviewed-project-profile-codebook-verification-pending",
+  "source_profile": {
+    "path_at_profiling": "../temp/hmda_2024_delaware.csv",
+    "sha256": "D50B670066605DA9041870415D7B63D2EB2D51FE1BD35F2F489D2CC7835A1C4F",
+    "rows": 33896,
+    "columns": 99,
+    "year": 2024,
+    "state_code": "DE",
+    "profiled_on": "2026-12-05",
+    "profile_artifacts": [
+      "outputs/evaluation/fidelity/setup/hmda_2024_delaware_profile.json",
+      "outputs/evaluation/fidelity/setup/hmda_2024_delaware_profile.md"
+    ],
+    "notes": "Project-level types, roles, and graph choices were reviewed against the generated data profile and CreditLens purpose. Confirm HMDA code definitions/validity against authoritative documentation before treating every code rule as final."
+  },
+  "row_filters": {
+    "observed": "All 33,896 source rows; no filters applied during schema profiling.",
+    "evaluation_filter": "Must be selected per protocol and applied consistently to real and synthetic data."
+  },
+  "field_groups": {
+    "identifiers_and_geography": [
+      "lei", "derived_msa-md", "state_code", "county_code", "census_tract"
+    ],
+    "categorical_or_ordinal": [
+      "conforming_loan_limit", "derived_loan_product_type", "derived_dwelling_category", "derived_ethnicity", "derived_race", "derived_sex", "action_taken", "purchaser_type", "preapproval", "loan_type", "loan_purpose", "lien_status", "reverse_mortgage", "open-end_line_of_credit", "business_or_commercial_purpose", "hoepa_status", "debt_to_income_ratio", "applicant_credit_score_type", "co-applicant_credit_score_type", "applicant_ethnicity-1", "applicant_ethnicity-2", "applicant_ethnicity-3", "applicant_ethnicity-4", "applicant_ethnicity-5", "co-applicant_ethnicity-1", "co-applicant_ethnicity-2", "co-applicant_ethnicity-3", "co-applicant_ethnicity-4", "co-applicant_ethnicity-5", "applicant_ethnicity_observed", "co-applicant_ethnicity_observed", "applicant_race-1", "applicant_race-2", "applicant_race-3", "applicant_race-4", "applicant_race-5", "co-applicant_race-1", "co-applicant_race-2", "co-applicant_race-3", "co-applicant_race-4", "co-applicant_race-5", "applicant_race_observed", "co-applicant_race_observed", "applicant_sex", "co-applicant_sex", "applicant_sex_observed", "co-applicant_sex_observed", "applicant_age", "co-applicant_age", "applicant_age_above_62", "co-applicant_age_above_62", "submission_of_application", "initially_payable_to_institution", "aus-1", "aus-2", "aus-3", "aus-4", "aus-5", "denial_reason-1", "denial_reason-2", "denial_reason-3", "denial_reason-4", "construction_method", "occupancy_type", "manufactured_home_secured_property_type", "manufactured_home_land_property_interest", "total_units", "multifamily_affordable_units", "negative_amortization", "interest_only_payment", "balloon_payment", "other_nonamortizing_features"
+    ],
+    "numeric_measurements": [
+      "activity_year", "loan_amount", "loan_to_value_ratio", "interest_rate", "rate_spread", "total_loan_costs", "total_points_and_fees", "origination_charges", "discount_points", "lender_credits", "loan_term", "prepayment_penalty_term", "intro_rate_period", "property_value", "income", "tract_population", "tract_minority_population_percent", "ffiec_msa_md_median_family_income", "tract_to_msa_income_percentage", "tract_owner_occupied_units", "tract_one_to_four_family_homes", "tract_median_age_of_housing_units"
+    ],
+    "identifier_or_high_cardinality": [
+      "lei", "census_tract"
+    ],
+    "exclude_from_default_distribution_figures": [
+      "activity_year", "state_code", "applicant_ethnicity-5", "co-applicant_ethnicity-4", "co-applicant_ethnicity-5", "co-applicant_race-5"
+    ],
+    "candidate_domain_critical_fields": [
+      "action_taken", "loan_amount", "property_value", "income", "loan_term", "loan_type", "loan_purpose", "occupancy_type", "lien_status", "debt_to_income_ratio"
+    ]
+  },
+  "outcomes": {
+    "column": "action_taken",
+    "observed_values": ["1", "2", "3"],
+    "observed_counts": {"1": 24306, "2": 990, "3": 8600},
+    "notes": "Preserve the original action codes. Any binary approval mapping must be separately declared by the specific analysis protocol; do not infer it in generic schema normalization."
+  },
+  "special_values": {
+    "empty_string": "Observed empty cells; preserve as a distinct missing state until a field-specific rule is reviewed.",
+    "NA": "Observed in multiple columns; meaning is field-dependent and must not be globally converted to null.",
+    "Exempt": "Observed in numeric-looking fields; preserve as a special reporting token unless field-specific rules say otherwise.",
+    "1111": "Observed in several categorical/code fields; do not assume it is a numeric measurement.",
+    "9999": "Observed in age fields; preserve as a special code pending codebook review."
+  },
+  "candidate_relationships": [
+    {"fields": ["income", "loan_amount"], "rationale": "Applicant income and requested loan size are core financial application characteristics.", "report_role": "default_graph", "status": "selected"},
+    {"fields": ["loan_amount", "property_value"], "rationale": "Loan size relative to property value is a central mortgage relationship.", "report_role": "default_graph", "status": "selected"},
+    {"fields": ["loan_amount", "loan_to_value_ratio"], "rationale": "Direct lending/property leverage relationship where both values are reported.", "report_role": "diagnostic_metric_and_graph_candidate", "status": "selected"},
+    {"fields": ["action_taken", "loan_purpose"], "rationale": "Outcome patterns may vary by application purpose.", "report_role": "conditional_summary", "status": "selected"}
+  ],
+  "candidate_conditional_groups": [
+    {"field": "action_taken", "status": "selected", "purpose": "stratify key numeric distributions by outcome"},
+    {"field": "loan_purpose", "status": "selected", "purpose": "compare outcome rates and key loan amounts across purpose groups"},
+    {"field": "income", "method": "quartile bands derived from the real reference and reused for synthetic data", "status": "selected", "purpose": "compare outcome rates and financial patterns across income levels"}
+  ],
+  "default_report_graphs": {
+    "numeric_marginals": ["income", "loan_amount", "property_value", "loan_term"],
+    "categorical_marginals": ["action_taken", "loan_type", "loan_purpose"],
+    "relationship_pairs": [["income", "loan_amount"], ["loan_amount", "property_value"]],
+    "conditional_views": ["numeric_fields_by_action_taken", "action_taken_by_income_band", "action_taken_by_loan_purpose"],
+    "automatic_diagnostics": {
+      "enabled": true,
+      "families": ["marginal_field_gaps", "relationship_gaps", "conditional_gaps"],
+      "top_k": 10,
+      "eligibility": "Rank only defined metrics that meet configured minimum sample requirements; show counts and metric family. Do not equate largest statistical gap with greatest domain importance."
+    }
+  },
+  "tstr": {
+    "target": "action_taken",
+    "status": "selected-for-initial-task-protocol",
+    "task": "binary approved-versus-denied prediction",
+    "mapping": {"1": 1, "2": 1, "3": 0},
+    "feature_policy": "Use the schema's numeric and categorical fields as the predictor pool, then keep only fields present in real training, synthetic training, and held-out test inputs. This gives broad coverage of application, loan, property, applicant, and available geography fields without forcing every field into a task.",
+    "exclude_features": ["purchaser_type", "denial_reason-1", "denial_reason-2", "denial_reason-3", "denial_reason-4", "loanapproved"],
+    "notes": "This matches the existing project benchmark mapping. Preserve action_taken in the raw profile; apply this mapping only in the TSTR task. Fix a held-out real test split and use identical model/preprocessing settings for synthetic-trained and real-trained baselines. The target, high-cardinality identifiers, purchaser_type, and denial reasons are excluded from predictors to avoid identifiers and post-outcome leakage. The result records configured predictor count, used predictor count, coverage, and the actual fields used; review low coverage before interpreting a run."
+  },
+  "known_profile_observations": {
+    "activity_year": "Constant at 2024 in the supplied file.",
+    "state_code": "Constant at DE in the supplied file.",
+    "applicant_ethnicity-5": "All values empty in the supplied file.",
+    "co-applicant_ethnicity-4": "All values empty in the supplied file.",
+    "co-applicant_ethnicity-5": "All values empty in the supplied file.",
+    "co-applicant_race-5": "All values empty in the supplied file.",
+    "multifamily_affordable_units": "Only 44 numeric-looking values; most entries are NA or Exempt.",
+    "high_cardinality": "LEI and census_tract need explicit treatment; they may dominate categorical metrics or detector results.",
+    "profiler_heuristic_override": "The generic profiler flags several numeric tract-level measurements as identifier candidates because their names contain 'tract'. Treat those as numeric measures per this HMDA profile; only census_tract is an identifier/key. activity_year and state_code are constant in this file and should not appear as default distribution figures."
+  },
+  "implementation_rules": [
+    "Align columns by name; do not assume CSV order.",
+    "Preserve source values as strings at ingestion; apply field-specific parsing only after special-value handling.",
+    "Do not infer measurement semantics from numeric-looking codes.",
+    "Report absent columns, additional columns, parse failures, and special-token counts.",
+    "Do not globally map NA, Exempt, 1111, or 9999 to ordinary missing values."
+  ]
+}

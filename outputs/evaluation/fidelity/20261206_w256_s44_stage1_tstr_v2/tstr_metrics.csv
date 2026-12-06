@@ -1,0 +1,5 @@
+source,configured_features,features_used,feature_coverage,omitted_feature_count,features,model,status,train_rows,test_rows,auc,balanced_accuracy,approved_recall,denied_recall
+real_train,91,4,4/91,87,loan_amount;income;loan_type;loan_purpose,logistic,ok,22032,6780,0.7205551980880596,0.6686575052854122,0.6454545454545455,0.6918604651162791
+real_train,91,4,4/91,87,loan_amount;income;loan_type;loan_purpose,random_forest,ok,22032,6780,0.7588596723044398,0.6901955602536998,0.6681818181818182,0.7122093023255814
+synthetic_train,91,4,4/91,87,loan_amount;income;loan_type;loan_purpose,logistic,ok,10000,6780,0.7256675705487637,0.6628860648956706,0.6298418972332016,0.6959302325581396
+synthetic_train,91,4,4/91,87,loan_amount;income;loan_type;loan_purpose,random_forest,ok,10000,6780,0.7132062919385972,0.6616956981340196,0.6669960474308301,0.6563953488372093
