@@ -1,0 +1,126 @@
+{
+  "run": "w256_s44",
+  "synthetic": "outputs/capacity_study_20261130/w256_s44/synthetic.csv",
+  "run_report": "outputs/capacity_study_20261130/w256_s44/report.json",
+  "rows": {
+    "raw": 33896,
+    "train": 22032,
+    "validation": 5084,
+    "heldout": 6780,
+    "synthetic": 10000
+  },
+  "partitions": [
+    8778,
+    8263,
+    4991
+  ],
+  "embedding": {
+    "kind": "signed-log + standardise numeric, one-hot categorical, whitened PCA fitted on real train",
+    "components": 40
+  },
+  "exact": {
+    "synthetic_rows": 10000,
+    "copied_rows": 0,
+    "copy_rate": 0.0,
+    "real_rows_covered": 0,
+    "real_coverage": 0.0,
+    "real_vs_real_floor": 0.00036310820624546115
+  },
+  "nndr_dcr": {
+    "synthetic": {
+      "nndr_median": 0.9698858599703135,
+      "nndr_p10": 0.9025681794363919,
+      "nndr_p25": 0.9416572070202422,
+      "nndr_p90": 0.9951787678196483,
+      "nndr_frac_below_0p5": 0.0,
+      "d1_median": 4.200965881347656,
+      "d1_p10": 3.4933885097503663,
+      "dcr_vs_real": 1.2790981741006207,
+      "dcr_vs_null": 0.8901364404561143
+    },
+    "independent_null": {
+      "nndr_median": 0.9763785500680128,
+      "nndr_p10": 0.9238986877736592,
+      "nndr_p25": 0.9539196501357259,
+      "nndr_p90": 0.9964823535945099,
+      "nndr_frac_below_0p5": 0.0,
+      "d1_median": 4.719462871551514,
+      "d1_p10": 4.006367254257202,
+      "dcr_vs_real": 1.4369686667868564,
+      "dcr_vs_null": 1.0
+    },
+    "real_holdout_sample": {
+      "nndr_median": 0.9226867563044664,
+      "nndr_p10": 0.7053212732479547,
+      "nndr_p25": 0.8354827029805636,
+      "nndr_p90": 0.9887392301212958,
+      "nndr_frac_below_0p5": 0.0267,
+      "d1_median": 3.2843185663223267,
+      "d1_p10": 1.9680024266242981,
+      "dcr_vs_real": 1.0,
+      "dcr_vs_null": 0.6959093981054275
+    }
+  },
+  "mia": {
+    "members": 22032,
+    "nonmembers": 6780,
+    "synthetic_reference": 10000,
+    "synthetic": {
+      "auc": 0.4885816929197113,
+      "ci95": [
+        0.48002207377727524,
+        0.49561606991509527
+      ],
+      "advantage": -0.011418307080288681
+    },
+    "real_reference": {
+      "auc": 0.4934004045871599,
+      "ci95": [
+        0.48564625120574717,
+        0.50089268618537
+      ],
+      "advantage": -0.006599595412840109
+    },
+    "independent_null": {
+      "auc": 0.48991679171941904,
+      "ci95": [
+        0.4819168335266752,
+        0.4976542237925819
+      ],
+      "advantage": -0.010083208280580958
+    }
+  },
+  "attribute_inference": {
+    "race": {
+      "target": "derived_race",
+      "n_features": 85,
+      "n_classes": 9,
+      "chance": 0.1111111111111111,
+      "synthetic_balanced_accuracy": 0.1782861611679809,
+      "real_balanced_accuracy": 0.41044048122027565,
+      "synthetic_to_synthetic": 0.16817902308840135,
+      "advantage": -0.23215432005229475
+    },
+    "sex": {
+      "target": "applicant_sex",
+      "n_features": 93,
+      "n_classes": 5,
+      "chance": 0.2,
+      "synthetic_balanced_accuracy": 0.170023459904299,
+      "real_balanced_accuracy": 0.6029562903850975,
+      "synthetic_to_synthetic": 0.23725709555258448,
+      "advantage": -0.43293283048079845
+    },
+    "age": {
+      "target": "applicant_age",
+      "n_features": 94,
+      "n_classes": 8,
+      "chance": 0.125,
+      "synthetic_balanced_accuracy": 0.24616068525350546,
+      "real_balanced_accuracy": 0.3987827201502103,
+      "synthetic_to_synthetic": 0.15325680217243023,
+      "advantage": -0.15262203489670487
+    }
+  },
+  "elapsed_seconds": 24.94807505607605
+}
