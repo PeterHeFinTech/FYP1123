@@ -1,0 +1,112 @@
+<!-- Generated from the reviewed dataset schema. Do not edit dataset-specific graph sections here. -->
+<!-- Schema: {{ schema_name }} | Version: {{ schema_version }} -->
+
+# Synthetic Data Fidelity Evaluation: {{ dataset_name }}
+
+## Run overview
+
+- **Evaluation stage/reference:** {{ reference_stage }} — {{ reference_description }}
+- **Real input:** {{ real_input_name }} ({{ real_rows }} rows; SHA-256 `{{ real_sha256 }}`)
+- **Synthetic input:** {{ synthetic_input_name }} ({{ synthetic_rows }} rows; SHA-256 `{{ synthetic_sha256 }}`)
+- **Filters and transformations:** {{ filters_and_transformations }}
+- **Generator exposure to reference:** {{ generator_exposure }}
+- **Run settings:** {{ settings_summary }}
+
+## Summary
+
+{{ executive_summary }}
+
+| Evaluation area | Summary | Coverage | Interpretation |
+|---|---:|---:|---|
+| Input validity | {{ validity_summary }} | {{ validity_coverage }} | {{ validity_interpretation }} |
+| Marginal fidelity | {{ marginal_summary }} | {{ marginal_coverage }} | Lower distribution gaps indicate closer field-level distributions. |
+| Relationship fidelity | {{ relationship_summary }} | {{ relationship_coverage }} | Configured relationships only; this does not describe the full joint distribution. |
+| Conditional fidelity | {{ conditional_summary }} | {{ conditional_coverage }} | Includes eligible groups under the configured minimum sample rule. |
+| Real-vs-synthetic detector | {{ detector_summary }} | {{ detector_coverage }} | Near-chance means tested detectors did not readily distinguish the samples; it does not prove equality. |
+| TSTR utility | {{ tstr_summary }} | {{ tstr_coverage }} | Compare with a real-trained baseline on the same held-out test set; this is task-specific utility. |
+
+## Selected dataset graphs
+
+The following figure sections are generated from the reviewed schema configuration.
+
+### Numeric field distributions
+
+#### `income`
+
+{{ graph_numeric_income }}
+
+#### `loan_amount`
+
+{{ graph_numeric_loan_amount }}
+
+#### `property_value`
+
+{{ graph_numeric_property_value }}
+
+#### `loan_term`
+
+{{ graph_numeric_loan_term }}
+
+### Categorical field distributions
+
+#### `action_taken`
+
+{{ graph_categorical_action_taken }}
+
+#### `loan_type`
+
+{{ graph_categorical_loan_type }}
+
+#### `loan_purpose`
+
+{{ graph_categorical_loan_purpose }}
+
+### Selected relationships
+
+#### `income` × `loan_amount`
+
+{{ graph_relationship_income__loan_amount }}
+
+#### `loan_amount` × `property_value`
+
+{{ graph_relationship_loan_amount__property_value }}
+
+### Selected conditional views
+
+#### `numeric_fields_by_action_taken`
+
+{{ graph_conditional_numeric_fields_by_action_taken }}
+
+#### `action_taken_by_income_band`
+
+{{ graph_conditional_action_taken_by_income_band }}
+
+#### `action_taken_by_loan_purpose`
+
+{{ graph_conditional_action_taken_by_loan_purpose }}
+
+## Largest observed gaps
+
+These diagnostics rank eligible computed gaps using the configured metric-family rules. A large statistical gap is not automatically the most important domain issue.
+
+{{ largest_gap_summary }}
+
+{{ largest_gap_figure }}
+
+## Findings and caveats
+
+### Domain checks
+
+{{ domain_findings }}
+
+{{ protocol_notes }}
+
+- Original-population, federated training-population, and held-out generalization results answer different questions and must be labelled separately.
+- Similar marginals do not guarantee realistic relationships between fields; pairwise metrics do not fully characterize the joint distribution.
+- Detector results depend on the tested models and features. Failure to distinguish is not evidence of equality.
+- TSTR depends on the selected task, model, preprocessing, and test population.
+- Fidelity results do not establish privacy or diversity.
+
+## Detailed outputs
+
+{{ output_links }}
