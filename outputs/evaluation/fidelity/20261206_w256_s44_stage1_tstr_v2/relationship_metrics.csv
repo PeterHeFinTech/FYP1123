@@ -1,0 +1,3 @@
+field1,field2,metric,real,synthetic,value,real_n,synthetic_n,diagnostic_score,status
+income,loan_amount,spearman_absolute_gap,0.39022544606868576,0.27314425252519065,0.11708119354349511,31851,9595,0.11708119354349511,ok
+loan_amount,property_value,spearman_absolute_gap,0.42430097213863066,0.4757557443808472,0.05145477224221656,32208,9598,0.05145477224221656,ok

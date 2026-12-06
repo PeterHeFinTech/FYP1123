@@ -1,0 +1,19 @@
+{
+  "schema_path": "/mnt/c/Users/33508/Desktop/credit_lens/FYP1123/src/evaluation/fidelity/schemas/hmda.json",
+  "schema_version": "0.2.0",
+  "template_path": "/mnt/c/Users/33508/Desktop/credit_lens/FYP1123/src/evaluation/fidelity/templates/hmda_report.md.j2",
+  "reference_stage": "original_population",
+  "reference_description": "Full original HMDA dataset; includes generator training records",
+  "settings": {
+    "seed": 42,
+    "min_group": 30,
+    "detector_rows_per_source": 3000,
+    "top_gaps": 10
+  },
+  "tstr_real_train_path": "/mnt/c/Users/33508/Desktop/credit_lens/temp/capacity_study_20261130_tstr_train_common.csv",
+  "tstr_test_path": "/mnt/c/Users/33508/Desktop/credit_lens/FYP1123/outputs/capacity_study_20261130/heldout.csv",
+  "notes": [
+    "Fidelity metrics are not privacy or diversity evaluations.",
+    "TSTR ran with the separately supplied real training and held-out test files."
+  ]
+}

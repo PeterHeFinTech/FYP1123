@@ -81,7 +81,9 @@
     "status": "selected-for-initial-task-protocol",
     "task": "binary approved-versus-denied prediction",
     "mapping": {"1": 1, "2": 1, "3": 0},
-    "notes": "This matches the existing project benchmark mapping. Preserve action_taken in the raw profile; apply this mapping only in the TSTR task. Fix a held-out real test split and use identical model/preprocessing settings for synthetic-trained and real-trained baselines. Exclude action_taken, loanapproved, and any target-derived fields from predictors."
+    "feature_policy": "Use the schema's numeric and categorical fields as the predictor pool, then keep only fields present in real training, synthetic training, and held-out test inputs. This gives broad coverage of application, loan, property, applicant, and available geography fields without forcing every field into a task.",
+    "exclude_features": ["purchaser_type", "denial_reason-1", "denial_reason-2", "denial_reason-3", "denial_reason-4", "loanapproved"],
+    "notes": "This matches the existing project benchmark mapping. Preserve action_taken in the raw profile; apply this mapping only in the TSTR task. Fix a held-out real test split and use identical model/preprocessing settings for synthetic-trained and real-trained baselines. The target, high-cardinality identifiers, purchaser_type, and denial reasons are excluded from predictors to avoid identifiers and post-outcome leakage. The result records configured predictor count, used predictor count, coverage, and the actual fields used; review low coverage before interpreting a run."
   },
   "known_profile_observations": {
     "activity_year": "Constant at 2024 in the supplied file.",

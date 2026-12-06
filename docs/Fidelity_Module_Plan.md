@@ -41,7 +41,7 @@ Every result must identify its stage/reference scope, row counts, filters, field
 
 ## 4. Proposed module layout
 
-Keep the fidelity work self-contained because `src/evaluation/` may later also contain privacy and other evaluation areas. Reuse/refactor logic from `benchmark.py` and `tstr.py` where suitable instead of maintaining duplicate implementations.
+Keep the fidelity work self-contained because `src/evaluation/` may later also contain privacy and other evaluation areas. Keep `evaluate.py` focused on orchestration and report assembly; put the whole-table distinguishability protocol and TSTR predictive utility in separate modules so their preprocessing, model settings, sampling, and result schemas can evolve independently. Reuse/refactor logic from existing `benchmark.py` and `src/evaluation/tstr.py` implementations where suitable instead of maintaining duplicate implementations.
 
 ```text
 src/evaluation/
@@ -68,7 +68,7 @@ src/evaluation/
       hmda_report.md.j2     # generated HMDA report template
 ```
 
-This is a proposed structure, not a required first commit. Start with fewer files if clearer, but keep schema/input handling, metrics, summaries, report assembly, and plotting separable. Implementation and CLI/entry-point details can be decided after the module API settles.
+This is the target structure. In particular, `metrics/detector.py` owns real-vs-synthetic classification and its size-matched real-vs-real baseline, while `metrics/tstr.py` owns synthetic-trained and real-trained predictive comparisons on the same real holdout. `evaluate.py` calls these modules and combines their outputs with the other fidelity layers; it should not contain their classifier pipelines. The package can grow incrementally while preserving these boundaries. CLI/entry-point details can be decided after the module API settles.
 
 ## 5. Setup phase and repeatable evaluation phase
 
@@ -146,11 +146,11 @@ For HMDA, preserve `action_taken` semantics carefully. The benchmark maps action
 
 ### Layer 4: Whole-table distinguishability
 
-Reuse the existing real-vs-synthetic detector evaluation (logistic regression and random forest ROC-AUC, repeated seeds, and size-matched real-vs-real reference comparisons). AUC near 0.5 means these tested classifiers did not readily distinguish the samples; it does not establish equality. Report mean, variation across repeats, sample sizes, warnings, and the real-vs-real baseline. Keep this clearly distinct from TSTR.
+Implement this layer in `metrics/detector.py`, reusing suitable logic from the existing detector evaluation. It owns logistic regression and random forest ROC-AUC, repeated seeds, and size-matched real-vs-real reference comparisons. AUC near 0.5 means these tested classifiers did not readily distinguish the samples; it does not establish equality. Report mean, variation across repeats, sample sizes, warnings, and the real-vs-real baseline. Keep this clearly distinct from TSTR.
 
 ### Layer 5: TSTR downstream utility
 
-Reuse and adapt `src/evaluation/tstr.py`. Train the selected predictive model(s) using synthetic rows only, then evaluate on a fixed held-out real test set. Compare with a real-training baseline evaluated on that exact test set, using the same feature preparation, target definition, model settings, and row budget. Report target-specific metrics (for HMDA: ROC-AUC, balanced accuracy, and class-specific recall; include confusion counts as supporting details).
+Implement this layer in `metrics/tstr.py`, reusing and adapting the existing `src/evaluation/tstr.py` logic. Train the selected predictive model(s) using synthetic rows only, then evaluate on a fixed held-out real test set. Compare with a real-training baseline evaluated on that exact test set, using the same feature preparation, target definition, model settings, and row budget. Report target-specific metrics (for HMDA: ROC-AUC, balanced accuracy, and class-specific recall; include confusion counts as supporting details).
 
 TSTR requires a meaningful target label and a test set not used to train the generator, select its seed, or tune the predictive model. Document how the synthetic target is represented and verify both classes exist. Add repeated seeds or resampling where practical. TSTR measures whether selected predictive signal transfers; it is not a direct proof of distributional fidelity and is sensitive to the chosen target, model family, preprocessing, and class balance.
 
@@ -251,7 +251,7 @@ The template should have stable sections: run/reference overview; protocol and c
 4. **Implement and run `template_builder.py`:** combine `report_base.md.j2` with reviewed `hmda.json` to generate `hmda_report.md.j2`, including selected graph slots and the automatic largest-gap diagnostic slot.
 3. **Freeze Stage 1 and Stage 2 protocols:** decide exact reference rows/filters, action mapping, identifier handling, and how to reproduce/export the federated training population. Define the separate held-out role for TSTR/generalization.
 4. **Create the `src/evaluation/fidelity/` package:** implement reusable schema loading and validation; preserve HMDA tokens until field-specific normalization and provide actionable input errors.
-5. **Refactor reusable metrics:** make benchmark and TSTR functions callable without CLI coupling or hard-coded paths; retain existing entry points where feasible.
+5. **Extract reusable classifier evaluations:** move whole-table distinguishability into `metrics/detector.py` and TSTR into `metrics/tstr.py`; make both callable without CLI coupling or hard-coded paths, retain existing entry points where feasible, and keep their preprocessing and result schemas independent.
 6. **Implement an internal orchestration API:** take dataframes/paths plus explicit configuration, run selected layers, and record protocol metadata. Decide CLI integration later.
 7. **Build summaries before plots:** define aggregation and coverage semantics, then create the concise report from result objects.
 8. **Implement evaluation code after setup:** build schema loading/validation, metrics, summaries, plotting, and report rendering to consume the reviewed schema and generated template. Keep schema-selected graphs fixed across runs and compute largest-gap diagnostics with a consistent eligibility/ranking rule.
@@ -263,7 +263,7 @@ The template should have stable sections: run/reference overview; protocol and c
 
 - A user can run the module with explicit real and synthetic CSV paths and get a report without running a generator.
 - HMDA schema and special-value rules are explicit and versioned.
-- Data-quality, marginal, relationship, conditional, detector, and TSTR results are separated by meaning.
+- Data-quality, marginal, relationship, and conditional metrics are separated by meaning; distinguishability and TSTR classifier implementations live in their own modules and return separately interpretable results.
 - Every aggregate reports coverage and its calculation; no unexplained universal score or pass/fail result is emitted.
 - TSTR uses a fixed held-out real test set and a comparable real-trained baseline.
 - A compact default report is produced; detailed metrics and optional plots remain available.

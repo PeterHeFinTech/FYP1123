@@ -1,0 +1,5 @@
+model,comparison,auc,status,rows_per_source,features,train_rows,test_rows
+logistic,real_vs_synthetic,0.729484648594861,ok,3000,91,4200,1800
+random_forest,real_vs_synthetic,0.9996641937996842,ok,3000,91,4200,1800
+logistic,real_vs_real,0.5099797405156353,ok,3000,91,4200,1800
+random_forest,real_vs_real,0.5078216918459588,ok,3000,91,4200,1800

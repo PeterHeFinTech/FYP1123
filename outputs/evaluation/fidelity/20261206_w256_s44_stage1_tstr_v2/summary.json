@@ -1,0 +1,328 @@
+{
+  "created_at": "2026-12-06T09:32:25.788989+00:00",
+  "schema_name": "HMDA 2024 Delaware public LAR",
+  "schema_version": "0.2.0",
+  "reference_stage": "original_population",
+  "reference_path": "/mnt/c/Users/33508/Desktop/credit_lens/temp/hmda_2024_delaware.csv",
+  "synthetic_path": "/mnt/c/Users/33508/Desktop/credit_lens/FYP1123/outputs/capacity_study_20261130/w256_s44/synthetic.csv",
+  "reference_sha256": "d50b670066605da9041870415d7b63d2eb2d51fe1bd35f2f489d2cc7835a1c4f",
+  "synthetic_sha256": "c9ab1e2ed267c25e9b007cde4354dc1cb3e26e449d5ab78174d9524aa0c6f391",
+  "validation": {
+    "real_rows": 33896,
+    "synthetic_rows": 10000,
+    "real_columns": 99,
+    "synthetic_columns": 99,
+    "real_missing_schema_fields": [],
+    "synthetic_missing_schema_fields": [],
+    "real_extra_fields": [],
+    "synthetic_extra_fields": [],
+    "numeric_fields_evaluated": 22,
+    "categorical_fields_evaluated": 77,
+    "identifier_fields": [
+      "lei",
+      "census_tract"
+    ],
+    "required_report_fields": [
+      "action_taken",
+      "income",
+      "loan_amount",
+      "loan_purpose",
+      "loan_term",
+      "loan_type",
+      "property_value"
+    ]
+  },
+  "marginal_summary": {
+    "numeric": {
+      "metric": "Wasserstein distance / real IQR",
+      "median": 0.2515266723723363,
+      "p90": 0.8519589282223579,
+      "fields": 20
+    },
+    "categorical": {
+      "metric": "total variation distance",
+      "median": 0.014241491621430258,
+      "p90": 0.04446350719848953,
+      "fields": 77
+    }
+  },
+  "relationship_summary": {
+    "median_gap": 0.08426798289285584,
+    "relationships": 2
+  },
+  "conditional_summary": {
+    "eligible_groups": 22,
+    "median_gap": 0.04391320253769844
+  },
+  "detector_summary": [
+    {
+      "model": "logistic",
+      "comparison": "real_vs_synthetic",
+      "auc": 0.729484648594861,
+      "status": "ok",
+      "rows_per_source": 3000,
+      "features": 91,
+      "train_rows": 4200,
+      "test_rows": 1800
+    },
+    {
+      "model": "random_forest",
+      "comparison": "real_vs_synthetic",
+      "auc": 0.9996641937996842,
+      "status": "ok",
+      "rows_per_source": 3000,
+      "features": 91,
+      "train_rows": 4200,
+      "test_rows": 1800
+    },
+    {
+      "model": "logistic",
+      "comparison": "real_vs_real",
+      "auc": 0.5099797405156353,
+      "status": "ok",
+      "rows_per_source": 3000,
+      "features": 91,
+      "train_rows": 4200,
+      "test_rows": 1800
+    },
+    {
+      "model": "random_forest",
+      "comparison": "real_vs_real",
+      "auc": 0.5078216918459588,
+      "status": "ok",
+      "rows_per_source": 3000,
+      "features": 91,
+      "train_rows": 4200,
+      "test_rows": 1800
+    }
+  ],
+  "tstr_summary": [
+    {
+      "source": "real_train",
+      "configured_features": 91,
+      "features_used": 4,
+      "feature_coverage": "4/91",
+      "omitted_feature_count": 87,
+      "features": "loan_amount;income;loan_type;loan_purpose",
+      "model": "logistic",
+      "status": "ok",
+      "train_rows": 22032,
+      "test_rows": 6780,
+      "auc": 0.7205551980880596,
+      "balanced_accuracy": 0.6686575052854122,
+      "approved_recall": 0.6454545454545455,
+      "denied_recall": 0.6918604651162791
+    },
+    {
+      "source": "real_train",
+      "configured_features": 91,
+      "features_used": 4,
+      "feature_coverage": "4/91",
+      "omitted_feature_count": 87,
+      "features": "loan_amount;income;loan_type;loan_purpose",
+      "model": "random_forest",
+      "status": "ok",
+      "train_rows": 22032,
+      "test_rows": 6780,
+      "auc": 0.7588596723044398,
+      "balanced_accuracy": 0.6901955602536998,
+      "approved_recall": 0.6681818181818182,
+      "denied_recall": 0.7122093023255814
+    },
+    {
+      "source": "synthetic_train",
+      "configured_features": 91,
+      "features_used": 4,
+      "feature_coverage": "4/91",
+      "omitted_feature_count": 87,
+      "features": "loan_amount;income;loan_type;loan_purpose",
+      "model": "logistic",
+      "status": "ok",
+      "train_rows": 10000,
+      "test_rows": 6780,
+      "auc": 0.7256675705487637,
+      "balanced_accuracy": 0.6628860648956706,
+      "approved_recall": 0.6298418972332016,
+      "denied_recall": 0.6959302325581396
+    },
+    {
+      "source": "synthetic_train",
+      "configured_features": 91,
+      "features_used": 4,
+      "feature_coverage": "4/91",
+      "omitted_feature_count": 87,
+      "features": "loan_amount;income;loan_type;loan_purpose",
+      "model": "random_forest",
+      "status": "ok",
+      "train_rows": 10000,
+      "test_rows": 6780,
+      "auc": 0.7132062919385972,
+      "balanced_accuracy": 0.6616956981340196,
+      "approved_recall": 0.6669960474308301,
+      "denied_recall": 0.6563953488372093
+    }
+  ],
+  "tstr_note": "TSTR ran with the separately supplied real training and held-out test files.",
+  "largest_gaps": [
+    {
+      "family": "marginal",
+      "item": "origination_charges",
+      "score": 1.8855848478456856,
+      "real_n": 17496,
+      "synthetic_n": 5315
+    },
+    {
+      "family": "marginal",
+      "item": "total_loan_costs",
+      "score": 0.8831437890572051,
+      "real_n": 17450,
+      "synthetic_n": 5368
+    },
+    {
+      "family": "marginal",
+      "item": "lender_credits",
+      "score": 0.8484939436851525,
+      "real_n": 5549,
+      "synthetic_n": 1756
+    },
+    {
+      "family": "marginal",
+      "item": "ffiec_msa_md_median_family_income",
+      "score": 0.8231115560988596,
+      "real_n": 33896,
+      "synthetic_n": 10000
+    },
+    {
+      "family": "marginal",
+      "item": "total_points_and_fees",
+      "score": 0.622472720110676,
+      "real_n": 423,
+      "synthetic_n": 74
+    },
+    {
+      "family": "marginal",
+      "item": "loan_to_value_ratio",
+      "score": 0.5883399437660027,
+      "real_n": 31077,
+      "synthetic_n": 9425
+    },
+    {
+      "family": "marginal",
+      "item": "prepayment_penalty_term",
+      "score": 0.455569392757208,
+      "real_n": 635,
+      "synthetic_n": 121
+    },
+    {
+      "family": "marginal",
+      "item": "discount_points",
+      "score": 0.4276699733661527,
+      "real_n": 10079,
+      "synthetic_n": 3375
+    },
+    {
+      "family": "marginal",
+      "item": "property_value",
+      "score": 0.2908381354634021,
+      "real_n": 32208,
+      "synthetic_n": 9598
+    },
+    {
+      "family": "marginal",
+      "item": "lei",
+      "score": 0.27471444418220436,
+      "real_n": 33896,
+      "synthetic_n": 10000
+    },
+    {
+      "family": "relationship",
+      "item": "income \u00d7 loan_amount",
+      "score": 0.11708119354349511,
+      "real_n": 31851,
+      "synthetic_n": 9595
+    },
+    {
+      "family": "relationship",
+      "item": "loan_amount \u00d7 property_value",
+      "score": 0.05145477224221656,
+      "real_n": 32208,
+      "synthetic_n": 9598
+    },
+    {
+      "family": "conditional",
+      "item": "<bound method Series.view of view                numeric_fields_by_action_taken\nfield                                       income\ngroup                                            2\nmetric                              conditional_ks\nreal_value                                     NaN\nsynthetic_value                                NaN\ngap                                       0.111275\nreal_n                                         821\nsynthetic_n                                    289\neligible                                      True\ndiagnostic_score                          0.111275\nName: 1, dtype: object>: income / 2",
+      "score": 0.11127454492580147,
+      "real_n": 821,
+      "synthetic_n": 289
+    },
+    {
+      "family": "conditional",
+      "item": "<bound method Series.view of view                numeric_fields_by_action_taken\nfield                                  loan_amount\ngroup                                            2\nmetric                              conditional_ks\nreal_value                                     NaN\nsynthetic_value                                NaN\ngap                                       0.110956\nreal_n                                         990\nsynthetic_n                                    312\neligible                                      True\ndiagnostic_score                          0.110956\nName: 4, dtype: object>: loan_amount / 2",
+      "score": 0.110955710955711,
+      "real_n": 990,
+      "synthetic_n": 312
+    },
+    {
+      "family": "conditional",
+      "item": "<bound method Series.view of view                numeric_fields_by_action_taken\nfield                               property_value\ngroup                                            3\nmetric                              conditional_ks\nreal_value                                     NaN\nsynthetic_value                                NaN\ngap                                       0.088411\nreal_n                                        7901\nsynthetic_n                                   2332\neligible                                      True\ndiagnostic_score                          0.088411\nName: 8, dtype: object>: property_value / 3",
+      "score": 0.08841141545146053,
+      "real_n": 7901,
+      "synthetic_n": 2332
+    },
+    {
+      "family": "conditional",
+      "item": "<bound method Series.view of view                numeric_fields_by_action_taken\nfield                                  loan_amount\ngroup                                            1\nmetric                              conditional_ks\nreal_value                                     NaN\nsynthetic_value                                NaN\ngap                                       0.082748\nreal_n                                       24306\nsynthetic_n                                   7172\neligible                                      True\ndiagnostic_score                          0.082748\nName: 3, dtype: object>: loan_amount / 1",
+      "score": 0.08274780981966812,
+      "real_n": 24306,
+      "synthetic_n": 7172
+    },
+    {
+      "family": "conditional",
+      "item": "<bound method Series.view of view                numeric_fields_by_action_taken\nfield                                  loan_amount\ngroup                                            3\nmetric                              conditional_ks\nreal_value                                     NaN\nsynthetic_value                                NaN\ngap                                       0.080003\nreal_n                                        8600\nsynthetic_n                                   2516\neligible                                      True\ndiagnostic_score                          0.080003\nName: 5, dtype: object>: loan_amount / 3",
+      "score": 0.08000332754094724,
+      "real_n": 8600,
+      "synthetic_n": 2516
+    },
+    {
+      "family": "conditional",
+      "item": "<bound method Series.view of view                numeric_fields_by_action_taken\nfield                               property_value\ngroup                                            1\nmetric                              conditional_ks\nreal_value                                     NaN\nsynthetic_value                                NaN\ngap                                        0.07932\nreal_n                                       23419\nsynthetic_n                                   6968\neligible                                      True\ndiagnostic_score                           0.07932\nName: 6, dtype: object>: property_value / 1",
+      "score": 0.07931995393262337,
+      "real_n": 23419,
+      "synthetic_n": 6968
+    },
+    {
+      "family": "conditional",
+      "item": "<bound method Series.view of view                numeric_fields_by_action_taken\nfield                               property_value\ngroup                                            2\nmetric                              conditional_ks\nreal_value                                     NaN\nsynthetic_value                                NaN\ngap                                        0.07143\nreal_n                                         888\nsynthetic_n                                    298\neligible                                      True\ndiagnostic_score                           0.07143\nName: 7, dtype: object>: property_value / 2",
+      "score": 0.07142965112763777,
+      "real_n": 888,
+      "synthetic_n": 298
+    },
+    {
+      "family": "conditional",
+      "item": "<bound method Series.view of view                numeric_fields_by_action_taken\nfield                                       income\ngroup                                            1\nmetric                              conditional_ks\nreal_value                                     NaN\nsynthetic_value                                NaN\ngap                                       0.070853\nreal_n                                       22831\nsynthetic_n                                   6897\neligible                                      True\ndiagnostic_score                          0.070853\nName: 0, dtype: object>: income / 1",
+      "score": 0.07085345418120947,
+      "real_n": 22831,
+      "synthetic_n": 6897
+    },
+    {
+      "family": "conditional",
+      "item": "<bound method Series.view of view                action_taken_by_income_band\nfield                              action_taken\ngroup                                   missing\nmetric               approval_rate_absolute_gap\nreal_value                             0.803912\nsynthetic_value                        0.735802\ngap                                     0.06811\nreal_n                                     2045\nsynthetic_n                                 405\neligible                                   True\ndiagnostic_score                        0.06811\nName: 16, dtype: object>: action_taken / missing",
+      "score": 0.06810951130429532,
+      "real_n": 2045,
+      "synthetic_n": 405
+    },
+    {
+      "family": "conditional",
+      "item": "<bound method Series.view of view                numeric_fields_by_action_taken\nfield                                       income\ngroup                                            3\nmetric                              conditional_ks\nreal_value                                     NaN\nsynthetic_value                                NaN\ngap                                       0.066339\nreal_n                                        8199\nsynthetic_n                                   2409\neligible                                      True\ndiagnostic_score                          0.066339\nName: 2, dtype: object>: income / 3",
+      "score": 0.06633922643726714,
+      "real_n": 8199,
+      "synthetic_n": 2409
+    }
+  ],
+  "settings": {
+    "seed": 42,
+    "min_group": 30,
+    "detector_rows_per_source": 3000,
+    "top_gaps": 10
+  }
+}

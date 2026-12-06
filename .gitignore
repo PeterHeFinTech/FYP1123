@@ -1,3 +1,16 @@
-.venv-ctgan/
+
+.venv-ctgan
+.venv-fidelity/
+runs/**/*.pt
+runs/**/*.pkl
+data/raw/
+data/prepared/
 **/__pycache__/
+outputs/**/party_*_train.csv
+outputs/**/heldout.csv
+outputs/**/*.pt
+outputs/**/*.pkl
+
 .DS_Store
+
+outputs/**/validation.csv

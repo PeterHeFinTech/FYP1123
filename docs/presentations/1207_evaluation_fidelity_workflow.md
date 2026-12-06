@@ -43,7 +43,7 @@ The profiler provides evidence for review; its inferred types and recommendation
 
 ### 2. Review and approve the schema
 
-Review each field's meaning and role in the project. The approved profile records field types, special-value handling, known validity rules, identifier treatment, important relationships, useful conditional groups, and TSTR target/features. This keeps domain decisions visible and consistent instead of letting each run infer its own rules.
+Review each field's meaning and role in the project. The project-reviewed profile records field types, special-value handling, known validity rules, identifier treatment, important relationships, useful conditional groups, and TSTR target/features. This keeps domain decisions visible and consistent instead of letting each run infer its own rules. The current HMDA profile still flags authoritative codebook verification as pending.
 
 For CreditLens, candidate topics include financial amounts and loan terms, application outcome, and selected loan characteristics. The project should select fields and relationships based on their meaning and evaluation goals, not simply because they are present in the CSV.
 
@@ -71,16 +71,27 @@ When available, compare against real rows excluded from generator training. Labe
 
 ## What each evaluation layer tells us
 
-| Layer | Main question | Example measures | How it is summarized |
+| Layer | Main question | Current prototype measures | Current status |
 |---|---|---|---|
-| Input validity | Are the two inputs comparable and well-formed? | Schema coverage, parse failures, missingness, invalid values | Validation status, warnings, counts |
-| Single-field fidelity | Do individual fields have similar distributions? | Numeric KS/Wasserstein, categorical total variation, unseen categories, quantile/tail gaps | Summary by field type, coverage, largest eligible gaps |
-| Relationship fidelity | Are important fields related similarly? | Numeric correlation gaps, categorical joint-distribution gaps, supported mixed-field measures | Summary and ranked relationship gaps |
-| Conditional fidelity | Do patterns hold within meaningful groups? | Conditional numeric distances and group outcome rates | Eligible group summaries with sample counts |
-| Whole-table distinguishability | Can tested models tell real and synthetic rows apart? | Real-vs-synthetic classifier ROC-AUC, compared with real-vs-real baseline | AUC and repeat variation; not a proof of equality |
-| TSTR utility | Can a model trained on synthetic data predict on real data? | Target-specific metrics such as ROC-AUC, balanced accuracy, class recall | Synthetic-trained performance against a real-trained baseline on the same held-out test set |
+| Input comparability | Do inputs share the required schema? | Required graph fields, field coverage, extra/missing columns, row counts | Implemented; detailed allowed-value/range validation remains future work |
+| Single-field fidelity | Do individual fields have similar distributions? | Numeric KS and normalized Wasserstein; categorical TV and unseen-category fraction; missingness gaps | Implemented across shared schema fields; quantile/tail analysis is not yet implemented |
+| Relationship fidelity | Are selected fields related similarly? | Spearman correlation gaps for the configured numeric pairs | Implemented for the two configured HMDA pairs; categorical/mixed pair metrics are future work |
+| Conditional fidelity | Do patterns hold within meaningful groups? | Numeric KS by action; approval-rate gaps by real-defined income bands and loan purpose | Implemented with minimum group counts and per-group sample sizes |
+| Whole-table distinguishability | Can tested models tell real and synthetic rows apart? | Logistic regression and random forest ROC-AUC with a size-matched real-vs-real baseline | Implemented for one seed per run; repeated-seed variability is future work |
+| TSTR utility | Can a model trained on synthetic data predict on real data? | Binary action outcome: AUC, balanced accuracy, approved/denied recall | Code is optional and requires real training and held-out test CSVs; not run in the first demonstration |
 
 TSTR complements distribution comparisons; it is not itself a direct fidelity distance. Its conclusions are limited to the selected target, model, preprocessing, and test population.
+
+## First prototype demonstration
+
+The first end-to-end run compared `w256_s44/synthetic.csv` (10,000 rows) with the complete 2024 Delaware reference file (33,896 rows; 99 columns). This is an **original-population similarity check**, and the reference includes generator training records. It is not a held-out generalization result.
+
+- The run found 20 non-constant numeric fields with defined normalized Wasserstein values; their median was **0.2515**. Across 77 categorical fields, median total variation was **0.0142**. These are separate summaries on different metric scales.
+- For income–loan amount, Spearman correlation was **0.390** real versus **0.273** synthetic (absolute gap **0.117**). For loan amount–property value, it was **0.424** versus **0.476** (gap **0.051**).
+- The real-vs-synthetic detector AUCs were **0.729** (logistic) and **0.9997** (random forest). The real-vs-real baselines were about **0.510** and **0.508**, respectively. The random forest strongly distinguished these samples in this run.
+- TSTR was not run because separate real-training and held-out test CSVs were not supplied.
+
+Treat this as a first pipeline demonstration, not a final model-quality conclusion. It is one seed, it compares to the full source population, and several planned checks (including tail analysis and repeated detector runs) are not implemented yet. The result files and run protocol retain the exact inputs and settings.
 
 ## How we keep the report concise
 
@@ -99,7 +110,7 @@ Candidate default graphs for CreditLens are:
 4. **Meaningful conditional patterns:** financial fields or outcome rates across income bands or loan-purpose groups, with group sizes visible.
 5. **TSTR comparison:** synthetic-trained versus real-trained predictive performance on the same held-out real test set.
 
-Additional field, pair, tail, conditional, and detector plots remain available for diagnostics, but do not all need to appear in every default report. Demographic subgroup graphs should be included only when they answer an explicit project question.
+Additional per-field, pair, conditional, and detector plots can be added for diagnostics. Tail plots are a planned extension, not part of the current evaluator. Demographic subgroup graphs should be included only when they answer an explicit project question.
 
 ## Outputs from each run
 
@@ -137,7 +148,7 @@ The report identifies real and synthetic inputs by path or stable identifier, ro
 2. Retain `outputs/evaluation/fidelity/setup/hmda_2024_delaware_profile.json` and `hmda_2024_delaware_profile.md` as generated profile evidence.
 3. Human-review the evidence and update `src/evaluation/fidelity/schemas/hmda.json` with domain meanings/rules and graph selections.
 4. Run `src/evaluation/fidelity/template_builder.py` to combine `report_base.md.j2` with reviewed `hmda.json`, producing `hmda_report.md.j2`.
-5. Implement comparison/evaluation code only after those setup artifacts are ready; it consumes `hmda.json` and `hmda_report.md.j2`.
+5. The comparison/evaluation code now consumes `hmda.json` and `hmda_report.md.j2`; the first end-to-end run is available as a prototype demonstration.
 6. For each generated dataset, select and label the real reference stage, validate both inputs, and compute fidelity layers/TSTR under the documented protocol.
 7. Render the report with configured graphs and largest-gap diagnostics; save figures, full metric tables, and provenance under the unique run directory.
 8. Interpret results with their reference scope and limitations in view.
