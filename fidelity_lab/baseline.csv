@@ -1,0 +1,13 @@
+model,comparison,auc,status,rows_per_source,features,train_rows,test_rows,seed
+logistic,real_vs_synthetic,0.6540834769554418,ok,3000,91,4200,1800,44
+random_forest,real_vs_synthetic,0.9996753070385532,ok,3000,91,4200,1800,44
+logistic,real_vs_real,0.5085636753988625,ok,3000,91,4200,1800,44
+random_forest,real_vs_real,0.5075377380736329,ok,3000,91,4200,1800,44
+logistic,real_vs_synthetic,0.6414190488066562,ok,3000,91,4200,1800,45
+random_forest,real_vs_synthetic,0.9997641832654074,ok,3000,91,4200,1800,45
+logistic,real_vs_real,0.5085636753988625,ok,3000,91,4200,1800,45
+random_forest,real_vs_real,0.5075377380736329,ok,3000,91,4200,1800,45
+logistic,real_vs_synthetic,0.6558536958754742,ok,3000,91,4200,1800,46
+random_forest,real_vs_synthetic,0.9994246799936788,ok,3000,91,4200,1800,46
+logistic,real_vs_real,0.5085636753988625,ok,3000,91,4200,1800,46
+random_forest,real_vs_real,0.5075377380736329,ok,3000,91,4200,1800,46

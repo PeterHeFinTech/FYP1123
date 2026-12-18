@@ -1,3 +1,5 @@
+**[Current deliverable and download links](CURRENT_DELIVERABLE.md)**
+
 # CreditLens
 CreditLens generates synthetic mortgage applications conditioned on the reported application outcome. Experiments use public Delaware HMDA records. The latest heterogeneous-schema model uses three clients with different columns and institution groups; earlier aligned split-learning and identical-schema FedAvg models remain as baselines.
 
