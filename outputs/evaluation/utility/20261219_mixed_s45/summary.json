@@ -1,0 +1,45 @@
+{
+  "direction_model_rows": 12,
+  "feature_count": 85,
+  "feature_coverage": "85 of 98 original non-target columns shared and eligible",
+  "seed": 1130,
+  "test_size": 0.2,
+  "direction_summaries": [
+    {
+      "direction": "TRTS",
+      "model": "logistic_regression",
+      "auc": 0.9792722955140424,
+      "balanced_accuracy": 0.9411573897891938
+    },
+    {
+      "direction": "TRTS",
+      "model": "random_forest",
+      "auc": 0.9997337255613872,
+      "balanced_accuracy": 0.9913572701150879
+    },
+    {
+      "direction": "TRTS",
+      "model": "svm",
+      "auc": 0.9854262783805148,
+      "balanced_accuracy": 0.9498420552276949
+    },
+    {
+      "direction": "TSTR",
+      "model": "logistic_regression",
+      "auc": 0.9804706889419984,
+      "balanced_accuracy": 0.9402512868829855
+    },
+    {
+      "direction": "TSTR",
+      "model": "random_forest",
+      "auc": 0.9991348584428716,
+      "balanced_accuracy": 0.9822743358764592
+    },
+    {
+      "direction": "TSTR",
+      "model": "svm",
+      "auc": 0.9845354582222631,
+      "balanced_accuracy": 0.9500689401599411
+    }
+  ]
+}
