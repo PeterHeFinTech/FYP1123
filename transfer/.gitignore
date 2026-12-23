@@ -1,0 +1,9 @@
+*.zip
+vendor/
+*/party*.csv
+*/train.csv
+*/test.csv
+*/validation.csv
+*/heads.npz
+*/vocab.json
+*.log

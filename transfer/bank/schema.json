@@ -1,0 +1,34 @@
+{
+  "shared": [
+    "age",
+    "balance",
+    "housing",
+    "loan"
+  ],
+  "groups": [
+    [
+      "job",
+      "marital",
+      "education",
+      "default"
+    ],
+    [
+      "contact",
+      "day",
+      "month",
+      "campaign"
+    ],
+    [
+      "pdays",
+      "previous",
+      "poutcome"
+    ]
+  ],
+  "numeric": [
+    "age",
+    "balance",
+    "campaign",
+    "previous",
+    "pdays"
+  ]
+}
